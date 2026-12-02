@@ -8,7 +8,9 @@
 static Ihandle *editor;
 static char current_path[4096];      // current opened file
 static int is_modified = 0;          // 1 if there are unsaved changes
-static int confirm_discard(void);    // defined further down
+
+/** Returns 1 if it is safe to drop the editor content, 0 to cancel. */
+static int confirm_discard(void);
 
 int on_open(Ihandle *item)
 {
@@ -96,7 +98,6 @@ int on_text_changed(Ihandle *item)
     return IUP_DEFAULT;
 }
 
-/** Returns 1 if it is safe to drop the editor content, 0 to cancel. */
 static int confirm_discard(void)
 {
     if (!is_modified) return 1;
