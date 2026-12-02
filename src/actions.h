@@ -1,0 +1,65 @@
+#ifndef C_PROJECT_ACTIONS_H
+#define C_PROJECT_ACTIONS_H
+
+#include <iup.h>
+
+/**
+ * Stores the text editor widget that the actions read from and write to.
+ *
+ * Must be called once, before any callback can fire.
+ *
+ * @param text_editor the multiline text area of the main window
+ */
+void actions_init(Ihandle *text_editor);
+
+/**
+ * Shows the file dialog and loads the chosen Markdown file into the editor.
+ *
+ * Asks to save unsaved changes first. IUP calls it when "Open" is clicked.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_open(Ihandle *item);
+
+/**
+ * Saves into the current file, or asks for a path if there is none.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_save(Ihandle *item);
+
+/**
+ * Asks for a path and saves the editor content into it.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_save_as(Ihandle *item);
+
+/**
+ * Closes the application, unless the user cancels.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_CLOSE to quit, IUP_DEFAULT to keep running
+ */
+int on_quit(Ihandle *item);
+
+/**
+ * Window close button and Cmd+Q: keeps the window open if the user cancels.
+ *
+ * @param window the main window (unused)
+ * @return IUP_DEFAULT to close the window, IUP_IGNORE to keep it open
+ */
+int on_close(Ihandle *window);
+
+/**
+ * Called each time the user edits the text: marks the content as modified.
+ *
+ * @param item the text area (unused)
+ * @return IUP_DEFAULT
+ */
+int on_text_changed(Ihandle *item);
+
+#endif
