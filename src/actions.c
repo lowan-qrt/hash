@@ -1,6 +1,7 @@
 // What happens when the user clicks a menu item or edits the text.
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "actions.h"
 #include "file.h"
@@ -9,8 +10,17 @@ static Ihandle *editor;
 static char current_path[4096];      // current opened file
 static int is_modified = 0;          // 1 if there are unsaved changes
 
-/** Returns 1 if it is safe to drop the editor content, 0 to cancel. */
+/**
+ * Asks to save unsaved changes before the editor content is dropped.
+ *
+ * @return 1 if it is safe to continue, 0 if the user cancelled
+ */
 static int confirm_discard(void);
+
+/**
+ * Shows the opened file name in the window title, prefixed by "*" if modified.
+ */
+static void update_title(void);
 
 int on_open(Ihandle *item)
 {
@@ -33,6 +43,7 @@ int on_open(Ihandle *item)
         {
             snprintf(current_path, sizeof(current_path), "%s", path);
             is_modified = 0;
+            update_title();
             IupSetStrAttribute(editor, "VALUE", content);
             free(content);
         }
@@ -65,6 +76,7 @@ int on_save_as(Ihandle *item)
         {
             snprintf(current_path, sizeof(current_path), "%s", path);
             is_modified = 0;
+            update_title();
         }
     }
 
@@ -86,7 +98,11 @@ int on_save(Ihandle *item)
     if (file_write(current_path, content) == -1)
     {
         IupMessage("Error", "Could not save the file");
-    } else is_modified = 0;
+    } else
+    {
+        is_modified = 0;
+        update_title();
+    }
 
     return IUP_DEFAULT;
 }
@@ -94,7 +110,11 @@ int on_save(Ihandle *item)
 int on_text_changed(Ihandle *item)
 {
     (void)item;
-    is_modified = 1;
+    if (!is_modified)
+    {
+        is_modified = 1;
+        update_title();
+    }
     return IUP_DEFAULT;
 }
 
@@ -112,6 +132,21 @@ static int confirm_discard(void)
     }
 
     return choice == 2;
+}
+
+static void update_title(void)
+{
+    Ihandle *window = IupGetDialog(editor);
+
+    const char *name = "Untitled";
+    if (current_path[0] != '\0')
+    {
+        const char *slash = strrchr(current_path, '/');
+        name = slash ? slash + 1 : current_path;
+    }
+
+    const char *prefix = is_modified ? "* " : "";
+    IupSetfAttribute(window, "TITLE", "%s%s - Hash", prefix, name);
 }
 
 int on_close(Ihandle *window)
