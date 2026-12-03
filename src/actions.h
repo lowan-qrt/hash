@@ -13,6 +13,16 @@
 void actions_init(Ihandle *text_editor);
 
 /**
+ * Empties the editor and forgets the current file.
+ *
+ * Asks to save unsaved changes first. IUP calls it when "New" is clicked.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_new(Ihandle *item);
+
+/**
  * Shows the file dialog and loads the chosen Markdown file into the editor.
  *
  * Asks to save unsaved changes first. IUP calls it when "Open" is clicked.
