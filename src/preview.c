@@ -106,6 +106,9 @@ static int render_enter_block(MD_BLOCKTYPE type, void *detail, void *userdata)
     (void)detail;
 
     TextBuffer *buffer = userdata;
+
+    if (type == MD_BLOCK_LI) text_buffer_append(buffer, "- ", 2);
+
     return 0;
 }
 
