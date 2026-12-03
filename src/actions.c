@@ -5,6 +5,7 @@
 
 #include "actions.h"
 #include "file.h"
+#include "preview.h"
 
 static Ihandle *editor;
 static char current_path[4096];      // current opened file
@@ -28,6 +29,7 @@ int on_new(Ihandle *item)
     if (!confirm_discard()) return IUP_DEFAULT;
 
     IupSetAttribute(editor, "VALUE", "");
+    preview_update("");
     current_path[0] = '\0';
     is_modified = 0;
     update_title();
@@ -56,6 +58,7 @@ int on_open(Ihandle *item)
             snprintf(current_path, sizeof(current_path), "%s", path);
             is_modified = 0;
             update_title();
+            preview_update(content);
             IupSetStrAttribute(editor, "VALUE", content);
             free(content);
         }
@@ -127,6 +130,7 @@ int on_text_changed(Ihandle *item)
         is_modified = 1;
         update_title();
     }
+    preview_update(IupGetAttribute(editor, "VALUE"));
     return IUP_DEFAULT;
 }
 
