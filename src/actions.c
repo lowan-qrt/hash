@@ -22,6 +22,18 @@ static int confirm_discard(void);
  */
 static void update_title(void);
 
+int on_new(Ihandle *item)
+{
+    (void)item;          // unused parameter
+    if (!confirm_discard()) return IUP_DEFAULT;
+
+    IupSetAttribute(editor, "VALUE", "");
+    current_path[0] = '\0';
+    is_modified = 0;
+    update_title();
+    return IUP_DEFAULT;
+}
+
 int on_open(Ihandle *item)
 {
     (void)item;          // unused parameter
