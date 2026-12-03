@@ -47,8 +47,19 @@ Ihandle *ui_create_main_window(void)
     IupSetAttribute(editor, "FGCOLOR", THEME_FG);
     IupSetCallback(editor, "VALUECHANGED_CB", on_text_changed);
 
+    Ihandle *preview = IupText();
+    IupSetAttribute(preview, "MULTILINE", "YES");
+    IupSetAttribute(preview, "READONLY", "YES");
+    IupSetAttribute(preview, "FORMATTING", "YES");
+    IupSetAttribute(preview, "EXPAND", "YES");
+    IupSetAttribute(preview, "BGCOLOR", THEME_BG);
+    IupSetAttribute(preview, "FGCOLOR", THEME_FG);
+
+    Ihandle *split = IupSplit(editor, preview);
+    IupSetAttribute(split, "VALUE", "500");
+
     // A dialog holds a single child
-    Ihandle *window = IupDialog(editor);
+    Ihandle *window = IupDialog(split);
     IupSetAttribute(window, "TITLE", "Hash");
     IupSetAttribute(window, "SIZE", "HALFxHALF");
     IupSetCallback(window, "K_ANY", (Icallback)(void (*)(void))on_shortcut);
