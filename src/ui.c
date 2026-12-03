@@ -2,6 +2,7 @@
 #include <stddef.h>
 
 #include "actions.h"
+#include "preview.h"
 #include "theme.h"
 #include "ui.h"
 
@@ -48,6 +49,7 @@ Ihandle *ui_create_main_window(void)
     IupSetCallback(editor, "VALUECHANGED_CB", on_text_changed);
 
     Ihandle *preview = IupText();
+    preview_init(preview);
     IupSetAttribute(preview, "MULTILINE", "YES");
     IupSetAttribute(preview, "READONLY", "YES");
     IupSetAttribute(preview, "FORMATTING", "YES");
