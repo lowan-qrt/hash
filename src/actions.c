@@ -122,6 +122,34 @@ int on_save(Ihandle *item)
     return IUP_DEFAULT;
 }
 
+int on_cut(Ihandle *item)
+{
+    (void)item;
+    IupSetAttribute(editor, "CLIPBOARD", "CUT");
+    return IUP_DEFAULT;
+}
+
+int on_copy(Ihandle *item)
+{
+    (void)item;
+    IupSetAttribute(editor, "CLIPBOARD", "COPY");
+    return IUP_DEFAULT;
+}
+
+int on_paste(Ihandle *item)
+{
+    (void)item;
+    IupSetAttribute(editor, "CLIPBOARD", "PASTE");
+    return IUP_DEFAULT;
+}
+
+int on_select_all(Ihandle *item)
+{
+    (void)item;
+    IupSetAttribute(editor, "SELECTION", "ALL");
+    return IUP_DEFAULT;
+}
+
 int on_text_changed(Ihandle *item)
 {
     (void)item;

@@ -16,7 +16,12 @@
 #endif
 
 /**
- * Runs the file shortcuts (new, open, save, save as) when their keys are pressed.
+ * Runs the file shortcuts (new, open, save, save as) and the edit shortcuts
+ * (cut, copy, paste) when their keys are pressed.
+ *
+ * There is no select all shortcut: IUP reports the physical position of a key
+ * (as on a QWERTY keyboard), so Cmd+A would not work on AZERTY keyboards and
+ * would take over Cmd+Q there.
  *
  * @param window the main window (unused)
  * @param key the key code, with its modifier bits
@@ -34,6 +39,9 @@ static int on_shortcut(Ihandle *window, int key)
     else if (code == iup_XkeyShift(SHORTCUT(K_S))) on_save_as(NULL);
     else if (code == SHORTCUT(K_O)) on_open(NULL);
     else if (code == SHORTCUT(K_N)) on_new(NULL);
+    else if (code == SHORTCUT(K_X)) on_cut(NULL);
+    else if (code == SHORTCUT(K_C)) on_copy(NULL);
+    else if (code == SHORTCUT(K_V)) on_paste(NULL);
     else return IUP_DEFAULT;
     return IUP_IGNORE;
 }
@@ -77,13 +85,27 @@ Ihandle *ui_create_main_window(void)
     Ihandle *item_quit = IupMenuItem("Quit");
     Ihandle *file_list = IupMenu(item_new, item_open, item_save, item_save_as, separator, item_quit, NULL);
     Ihandle *file_menu = IupSubmenu("File", file_list);
-    Ihandle *menu_bar  = IupMenu(file_menu, NULL);
+
+    // Edit menu: macOS only handles Cut/Copy/Paste shortcuts through a menu
+    Ihandle *edit_separator = IupMenuSeparator();
+    Ihandle *item_cut = IupMenuItem("Cut\t" MOD_NAME "+X");
+    Ihandle *item_copy = IupMenuItem("Copy\t" MOD_NAME "+C");
+    Ihandle *item_paste = IupMenuItem("Paste\t" MOD_NAME "+V");
+    Ihandle *item_select_all = IupMenuItem("Select All");
+    Ihandle *edit_list = IupMenu(item_cut, item_copy, item_paste, edit_separator, item_select_all, NULL);
+    Ihandle *edit_menu = IupSubmenu("Edit", edit_list);
+
+    Ihandle *menu_bar  = IupMenu(file_menu, edit_menu, NULL);
     IupSetAttributeHandle(window, "MENU", menu_bar);
     IupSetCallback(item_new, "ACTION", on_new);
     IupSetCallback(item_open, "ACTION", on_open);
     IupSetCallback(item_save, "ACTION", on_save);
     IupSetCallback(item_save_as, "ACTION", on_save_as);
     IupSetCallback(item_quit, "ACTION", on_quit);
+    IupSetCallback(item_cut, "ACTION", on_cut);
+    IupSetCallback(item_copy, "ACTION", on_copy);
+    IupSetCallback(item_paste, "ACTION", on_paste);
+    IupSetCallback(item_select_all, "ACTION", on_select_all);
 
     return window;
 }
