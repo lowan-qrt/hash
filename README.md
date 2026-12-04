@@ -18,7 +18,8 @@ for macOS and Linux.
 - Dark grey theme, with colors defined in `src/theme.h`
 - Native menus, windows and file dialogs
 
-The formatting buttons are not available yet.
+The formatting buttons are not available yet. The live preview has only been
+tested on macOS.
 
 ## Requirements
 
