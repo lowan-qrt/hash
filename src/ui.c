@@ -16,7 +16,7 @@
 #endif
 
 /**
- * Runs the file shortcuts (open, save, save as) when their keys are pressed.
+ * Runs the file shortcuts (new, open, save, save as) when their keys are pressed.
  *
  * @param window the main window (unused)
  * @param key the key code, with its modifier bits
@@ -33,6 +33,7 @@ static int on_shortcut(Ihandle *window, int key)
     if (code == SHORTCUT(K_S)) on_save(NULL);
     else if (code == iup_XkeyShift(SHORTCUT(K_S))) on_save_as(NULL);
     else if (code == SHORTCUT(K_O)) on_open(NULL);
+    else if (code == SHORTCUT(K_N)) on_new(NULL);
     else return IUP_DEFAULT;
     return IUP_IGNORE;
 }
@@ -69,7 +70,7 @@ Ihandle *ui_create_main_window(void)
 
     // File menu: built from the inside out (items, list, submenu, bar)
     Ihandle *separator = IupMenuSeparator();
-    Ihandle *item_new = IupMenuItem("New");
+    Ihandle *item_new = IupMenuItem("New\t" MOD_NAME "+N");
     Ihandle *item_open = IupMenuItem("Open\t" MOD_NAME "+O");
     Ihandle *item_save = IupMenuItem("Save\t" MOD_NAME "+S");
     Ihandle *item_save_as = IupMenuItem("Save as...\t" MOD_NAME "+Shift+S");
