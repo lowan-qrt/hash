@@ -12,8 +12,9 @@ for macOS and Linux.
   are rendered as you type
 - `File` menu: `New`, `Open`, `Save`, `Save as...`, `Quit`
 - `Edit` menu: `Cut`, `Copy`, `Paste`, `Select All`
-- Keyboard shortcuts: `Cmd+N`, `Cmd+O`, `Cmd+S`, `Cmd+Shift+S`, `Cmd+X`,
-  `Cmd+C` and `Cmd+V` on macOS (`Ctrl` instead of `Cmd` on Linux)
+- Keyboard shortcuts, shown in the menus: `Cmd+N`, `Cmd+O`, `Cmd+S`,
+  `Cmd+Shift+S`, `Cmd+X`, `Cmd+C`, `Cmd+V` and `Cmd+A` on macOS (`Ctrl`
+  instead of `Cmd` on Linux)
 - Window title showing the opened file, with a `*` when it has unsaved changes
 - Asks before discarding unsaved changes
 - Dark grey theme, with colors defined in `src/theme.h`
