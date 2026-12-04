@@ -65,6 +65,41 @@ int on_quit(Ihandle *item);
 int on_close(Ihandle *window);
 
 /**
+ * Cuts the selected text of the editor into the clipboard.
+ *
+ * Needed because the application has no native Edit menu, so macOS does not
+ * handle Cmd+X by itself.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_cut(Ihandle *item);
+
+/**
+ * Copies the selected text of the editor into the clipboard.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_copy(Ihandle *item);
+
+/**
+ * Inserts the clipboard text into the editor, replacing the selection.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_paste(Ihandle *item);
+
+/**
+ * Selects all the text of the editor.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_select_all(Ihandle *item);
+
+/**
  * Called each time the user edits the text: marks the content as modified.
  *
  * @param item the text area (unused)

@@ -11,8 +11,9 @@ for macOS and Linux.
 - Live preview next to the editor: titles, bold, italic, lists and inline code
   are rendered as you type
 - `File` menu: `New`, `Open`, `Save`, `Save as...`, `Quit`
-- Keyboard shortcuts: `Cmd+N`, `Cmd+O`, `Cmd+S` and `Cmd+Shift+S` on macOS
-  (`Ctrl` instead of `Cmd` on Linux)
+- `Edit` menu: `Cut`, `Copy`, `Paste`, `Select All`
+- Keyboard shortcuts: `Cmd+N`, `Cmd+O`, `Cmd+S`, `Cmd+Shift+S`, `Cmd+X`,
+  `Cmd+C` and `Cmd+V` on macOS (`Ctrl` instead of `Cmd` on Linux)
 - Window title showing the opened file, with a `*` when it has unsaved changes
 - Asks before discarding unsaved changes
 - Dark grey theme, with colors defined in `src/theme.h`
