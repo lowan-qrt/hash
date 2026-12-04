@@ -8,6 +8,8 @@ for macOS and Linux.
 ## Features
 
 - Open, edit and save Markdown files (`.md`)
+- Live preview next to the editor: titles, bold, italic, lists and inline code
+  are rendered as you type
 - `File` menu: `New`, `Open`, `Save`, `Save as...`, `Quit`
 - Keyboard shortcuts: `Cmd+O`, `Cmd+S` and `Cmd+Shift+S` on macOS
   (`Ctrl` instead of `Cmd` on Linux)
@@ -16,7 +18,7 @@ for macOS and Linux.
 - Dark grey theme, with colors defined in `src/theme.h`
 - Native menus, windows and file dialogs
 
-The rendered Markdown view and the formatting buttons are not available yet.
+The formatting buttons are not available yet.
 
 ## Requirements
 
