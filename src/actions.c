@@ -126,6 +126,7 @@ int on_cut(Ihandle *item)
 {
     (void)item;
     IupSetAttribute(editor, "CLIPBOARD", "CUT");
+    on_text_changed(item);
     return IUP_DEFAULT;
 }
 
@@ -140,6 +141,7 @@ int on_paste(Ihandle *item)
 {
     (void)item;
     IupSetAttribute(editor, "CLIPBOARD", "PASTE");
+    on_text_changed(item);
     return IUP_DEFAULT;
 }
 
