@@ -8,20 +8,30 @@ for macOS and Linux.
 ## Features
 
 - Open, edit and save Markdown files (`.md`)
-- Live preview next to the editor: titles, bold, italic, lists and inline code
-  are rendered as you type
+- Live preview next to the editor, updated as you type: titles, bold, italic,
+  strikethrough, inline code, code blocks, bulleted, numbered and task lists,
+  quotes, links, horizontal rules and tables
 - `File` menu: `New`, `Open`, `Save`, `Save as...`, `Quit`
 - `Edit` menu: `Cut`, `Copy`, `Paste`, `Select All`
 - Keyboard shortcuts, shown in the menus: `Cmd+N`, `Cmd+O`, `Cmd+S`,
   `Cmd+Shift+S`, `Cmd+X`, `Cmd+C`, `Cmd+V` and `Cmd+A` on macOS (`Ctrl`
   instead of `Cmd` on Linux)
-- Window title showing the opened file, with a `*` when it has unsaved changes
+- Window title showing the opened file, with a `*` when it differs from the
+  saved version (undoing your changes removes it)
 - Asks before discarding unsaved changes
 - Dark grey theme, with colors defined in `src/theme.h`
 - Native menus, windows and file dialogs
 
 The formatting buttons are not available yet. The live preview has only been
 tested on macOS.
+
+### Known limits of the preview
+
+The preview is rendered by IUP, so a few elements are not displayed perfectly:
+
+- quotes have no vertical bar
+- the rows of a table are merged into a single row
+- the background of a code block follows each line instead of forming a block
 
 ## Requirements
 

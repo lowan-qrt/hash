@@ -9,7 +9,8 @@
 
 static Ihandle *editor;
 static char current_path[4096];      // current opened file
-static int is_modified = 0;          // 1 if there are unsaved changes
+static int is_modified = 0;          // 1 if the text differs from the saved one
+static char *saved_content = NULL;   // text of the last open/save, NULL = empty
 
 /**
  * Asks to save unsaved changes before the editor content is dropped.
@@ -17,6 +18,17 @@ static int is_modified = 0;          // 1 if there are unsaved changes
  * @return 1 if it is safe to continue, 0 if the user cancelled
  */
 static int confirm_discard(void);
+
+/**
+ * Keeps a copy of the text that matches the file on disk.
+ *
+ * on_text_changed compares the editor with this copy to know whether there
+ * are unsaved changes. The previous copy is freed. If the memory cannot be
+ * allocated, the saved text is considered empty.
+ *
+ * @param content the text just opened or saved (NULL is treated as empty)
+ */
+static void remember_saved_content(const char *content);
 
 /**
  * Shows the opened file name in the window title, prefixed by "*" if modified.
@@ -29,6 +41,7 @@ int on_new(Ihandle *item)
     if (!confirm_discard()) return IUP_DEFAULT;
 
     IupSetAttribute(editor, "VALUE", "");
+    remember_saved_content("");
     preview_update("");
     current_path[0] = '\0';
     is_modified = 0;
@@ -60,6 +73,7 @@ int on_open(Ihandle *item)
             update_title();
             preview_update(content);
             IupSetStrAttribute(editor, "VALUE", content);
+            remember_saved_content(content);
             free(content);
         }
     }
@@ -91,6 +105,7 @@ int on_save_as(Ihandle *item)
         {
             snprintf(current_path, sizeof(current_path), "%s", path);
             is_modified = 0;
+            remember_saved_content(content);
             update_title();
         }
     }
@@ -116,6 +131,7 @@ int on_save(Ihandle *item)
     } else
     {
         is_modified = 0;
+        remember_saved_content(content);
         update_title();
     }
 
@@ -154,13 +170,20 @@ int on_select_all(Ihandle *item)
 
 int on_text_changed(Ihandle *item)
 {
-    (void)item;
-    if (!is_modified)
-    {
-        is_modified = 1;
-        update_title();
-    }
-    preview_update(IupGetAttribute(editor, "VALUE"));
+    (void)item;          // unused parameter
+
+    const char *current_content = IupGetAttribute(editor, "VALUE");
+    if (current_content == NULL) current_content = "";
+
+    const char *saved_text = saved_content;
+    if (saved_text == NULL) saved_text = "";
+
+    const int was_modified = is_modified;
+    is_modified = strcmp(current_content, saved_text) != 0;
+
+    if (is_modified != was_modified) update_title();
+
+    preview_update(current_content);
     return IUP_DEFAULT;
 }
 
@@ -178,6 +201,18 @@ static int confirm_discard(void)
     }
 
     return choice == 2;
+}
+
+static void remember_saved_content(const char *content)
+{
+    free(saved_content);
+
+    if (content == NULL) content = "";
+
+    const size_t size = strlen(content) + 1;
+    saved_content = malloc(size);
+
+    if (saved_content != NULL) memcpy(saved_content, content, size);
 }
 
 static void update_title(void)
@@ -213,4 +248,10 @@ int on_quit(Ihandle *item)
 void actions_init(Ihandle *text_editor)
 {
     editor = text_editor;
+}
+
+void actions_cleanup(void)
+{
+    free(saved_content);
+    saved_content = NULL;
 }

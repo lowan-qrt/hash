@@ -15,6 +15,9 @@ void preview_init(Ihandle *text_preview);
 /**
  * Parses a Markdown text and shows the result in the preview panel.
  *
+ * An empty or NULL text clears the panel: IUP ignores an empty Markdown text
+ * and would leave the previous preview displayed.
+ *
  * @param markdown the null-terminated Markdown text (the editor content)
  */
 void preview_update(const char *markdown);
