@@ -13,6 +13,14 @@
 void actions_init(Ihandle *text_editor);
 
 /**
+ * Releases the memory kept by the actions (the copy of the saved text).
+ *
+ * Must be called once, after IupMainLoop() returns, when no callback can fire
+ * anymore.
+ */
+void actions_cleanup(void);
+
+/**
  * Empties the editor and forgets the current file.
  *
  * Asks to save unsaved changes first. IUP calls it when "New" is clicked.
@@ -65,7 +73,46 @@ int on_quit(Ihandle *item);
 int on_close(Ihandle *window);
 
 /**
- * Called each time the user edits the text: marks the content as modified.
+ * Cuts the selected text of the editor into the clipboard.
+ *
+ * Needed because the application has no native Edit menu, so macOS does not
+ * handle Cmd+X by itself.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_cut(Ihandle *item);
+
+/**
+ * Copies the selected text of the editor into the clipboard.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_copy(Ihandle *item);
+
+/**
+ * Inserts the clipboard text into the editor, replacing the selection.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_paste(Ihandle *item);
+
+/**
+ * Selects all the text of the editor.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_DEFAULT
+ */
+int on_select_all(Ihandle *item);
+
+/**
+ * Called each time the text changes: updates the modified state and the preview.
+ *
+ * The content counts as modified only if it differs from the last saved text,
+ * so undoing a change removes the "*" from the title. Cut and paste call it
+ * themselves, because IUP does not for changes made by the program.
  *
  * @param item the text area (unused)
  * @return IUP_DEFAULT
