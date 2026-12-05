@@ -13,17 +13,18 @@ for macOS and Linux.
   quotes, links, horizontal rules and tables
 - `File` menu: `New`, `Open`, `Save`, `Save as...`, `Quit`
 - `Edit` menu: `Cut`, `Copy`, `Paste`, `Select All`
+- `Format` menu and toolbar: bold, italic, strikethrough and code, which
+  surround the selected text with the matching Markdown symbols
 - Keyboard shortcuts, shown in the menus: `Cmd+N`, `Cmd+O`, `Cmd+S`,
-  `Cmd+Shift+S`, `Cmd+X`, `Cmd+C`, `Cmd+V` and `Cmd+A` on macOS (`Ctrl`
-  instead of `Cmd` on Linux)
+  `Cmd+Shift+S`, `Cmd+X`, `Cmd+C`, `Cmd+V`, `Cmd+A`, `Cmd+B` and `Cmd+I` on
+  macOS (`Ctrl` instead of `Cmd` on Linux)
 - Window title showing the opened file, with a `*` when it differs from the
   saved version (undoing your changes removes it)
 - Asks before discarding unsaved changes
 - Dark grey theme, with colors defined in `src/theme/theme.h`
 - Native menus, windows and file dialogs
 
-The formatting buttons are not available yet. The live preview has only been
-tested on macOS.
+The live preview and the formatting toolbar have only been tested on macOS.
 
 ### Known limits of the preview
 
