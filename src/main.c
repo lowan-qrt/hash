@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <iup.h>
 
+#include "actions.h"
 #include "ui.h"
 
 int main(int argc, char **argv)
@@ -14,6 +15,8 @@ int main(int argc, char **argv)
 
     // Blocks here until the window is closed
     IupMainLoop();
+
+    actions_cleanup();
 
     IupClose();
 
