@@ -5,6 +5,7 @@
 
 #include "actions.h"
 #include "file/file.h"
+#include "markdown/format.h"
 #include "markdown/preview.h"
 
 static Ihandle *editor;
@@ -165,6 +166,34 @@ int on_select_all(Ihandle *item)
 {
     (void)item;
     IupSetAttribute(editor, "SELECTION", "ALL");
+    return IUP_DEFAULT;
+}
+
+int on_bold(Ihandle *item)
+{
+    format_wrap_selection(editor, "**");
+    on_text_changed(item);
+    return IUP_DEFAULT;
+}
+
+int on_italic(Ihandle *item)
+{
+    format_wrap_selection(editor, "*");
+    on_text_changed(item);
+    return IUP_DEFAULT;
+}
+
+int on_strike(Ihandle *item)
+{
+    format_wrap_selection(editor, "~~");
+    on_text_changed(item);
+    return IUP_DEFAULT;
+}
+
+int on_code(Ihandle *item)
+{
+    format_wrap_selection(editor, "`");
+    on_text_changed(item);
     return IUP_DEFAULT;
 }
 
