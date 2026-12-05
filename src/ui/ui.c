@@ -25,12 +25,23 @@ static Ihandle *create_editor(void);
 static Ihandle *create_preview(void);
 
 /**
- * Creates the menu bar (File and Edit menus) and connects each item to its
- * action.
+ * Creates the menu bar (File, Edit and Format menus) and connects each item to
+ * its action.
  *
  * @return the menu bar
  */
 static Ihandle *create_menu_bar(void);
+
+/**
+ * Creates the toolbar of formatting buttons (bold, italic, strikethrough,
+ * code) and connects each button to its action.
+ *
+ * The buttons never take the keyboard focus: the editor keeps its focus and
+ * its selection when a button is clicked.
+ *
+ * @return the toolbar (horizontal box of buttons)
+ */
+static Ihandle *create_toolbar(void);
 
 Ihandle *ui_create_main_window(void)
 {
@@ -40,8 +51,10 @@ Ihandle *ui_create_main_window(void)
     Ihandle *split = IupSplit(editor, preview);
     IupSetAttribute(split, "VALUE", "500");
 
-    // A dialog holds a single child
-    Ihandle *window = IupDialog(split);
+    // A dialog holds a single child: the toolbar above, the split below
+    Ihandle *layout = IupVbox(create_toolbar(), split, NULL);
+
+    Ihandle *window = IupDialog(layout);
     IupSetAttribute(window, "TITLE", "Hash");
     IupSetAttribute(window, "SIZE", "HALFxHALF");
     IupSetCallback(window, "CLOSE_CB", on_close);
@@ -99,7 +112,15 @@ static Ihandle *create_menu_bar(void)
     Ihandle *edit_list = IupMenu(item_cut, item_copy, item_paste, edit_separator, item_select_all, NULL);
     Ihandle *edit_menu = IupSubmenu("Edit", edit_list);
 
-    Ihandle *menu_bar = IupMenu(file_menu, edit_menu, NULL);
+    // Format menu
+    Ihandle *item_bold = IupMenuItem("Bold\tCtrl+B");
+    Ihandle *item_italic = IupMenuItem("Italic\tCtrl+I");
+    Ihandle *item_strike = IupMenuItem("Strikethrough");
+    Ihandle *item_code = IupMenuItem("Code");
+    Ihandle *format_list = IupMenu(item_bold, item_italic, item_strike, item_code, NULL);
+    Ihandle *format_menu = IupSubmenu("Format", format_list);
+
+    Ihandle *menu_bar = IupMenu(file_menu, edit_menu, format_menu, NULL);
     IupSetCallback(item_new, "ACTION", on_new);
     IupSetCallback(item_open, "ACTION", on_open);
     IupSetCallback(item_save, "ACTION", on_save);
@@ -109,6 +130,35 @@ static Ihandle *create_menu_bar(void)
     IupSetCallback(item_copy, "ACTION", on_copy);
     IupSetCallback(item_paste, "ACTION", on_paste);
     IupSetCallback(item_select_all, "ACTION", on_select_all);
+    IupSetCallback(item_bold, "ACTION", on_bold);
+    IupSetCallback(item_italic, "ACTION", on_italic);
+    IupSetCallback(item_strike, "ACTION", on_strike);
+    IupSetCallback(item_code, "ACTION", on_code);
 
     return menu_bar;
+}
+
+static Ihandle *create_toolbar(void)
+{
+    Ihandle *button_bold = IupButton("B");
+    Ihandle *button_italic = IupButton("I");
+    Ihandle *button_strike = IupButton("S");
+    Ihandle *button_code = IupButton("<>");
+
+    IupSetCallback(button_bold, "ACTION", on_bold);
+    IupSetCallback(button_italic, "ACTION", on_italic);
+    IupSetCallback(button_strike, "ACTION", on_strike);
+    IupSetCallback(button_code, "ACTION", on_code);
+
+    // A click must not take the focus (and the selection) away from the editor
+    IupSetAttribute(button_bold, "CANFOCUS", "NO");
+    IupSetAttribute(button_italic, "CANFOCUS", "NO");
+    IupSetAttribute(button_strike, "CANFOCUS", "NO");
+    IupSetAttribute(button_code, "CANFOCUS", "NO");
+
+    Ihandle *toolbar = IupHbox(button_bold, button_italic, button_strike, button_code, NULL);
+    IupSetAttribute(toolbar, "MARGIN", "5x5");
+    IupSetAttribute(toolbar, "GAP", "5");
+
+    return toolbar;
 }

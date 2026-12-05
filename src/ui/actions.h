@@ -108,6 +108,41 @@ int on_paste(Ihandle *item);
 int on_select_all(Ihandle *item);
 
 /**
+ * Puts the selected text in bold: surrounds it with "**".
+ *
+ * Refreshes the preview and the title afterwards, because IUP does not call
+ * VALUECHANGED_CB for changes made by the program.
+ *
+ * @param item the menu item or the toolbar button (unused)
+ * @return IUP_DEFAULT
+ */
+int on_bold(Ihandle *item);
+
+/**
+ * Puts the selected text in italic: surrounds it with "*".
+ *
+ * @param item the menu item or the toolbar button (unused)
+ * @return IUP_DEFAULT
+ */
+int on_italic(Ihandle *item);
+
+/**
+ * Strikes through the selected text: surrounds it with "~~".
+ *
+ * @param item the menu item or the toolbar button (unused)
+ * @return IUP_DEFAULT
+ */
+int on_strike(Ihandle *item);
+
+/**
+ * Formats the selected text as inline code: surrounds it with "`".
+ *
+ * @param item the menu item or the toolbar button (unused)
+ * @return IUP_DEFAULT
+ */
+int on_code(Ihandle *item);
+
+/**
  * Called each time the text changes: updates the modified state and the preview.
  *
  * The content counts as modified only if it differs from the last saved text,
