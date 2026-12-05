@@ -4,7 +4,7 @@
 #include <iup.h>
 
 /**
- * Builds the main window and its widgets (a multiline text area).
+ * Builds the main window: the editor, the preview panel and the menu bar.
  *
  * IupOpen() must have been called first. The window is not shown:
  * the caller displays it, and IupClose() releases it.
