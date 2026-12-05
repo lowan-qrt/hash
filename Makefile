@@ -14,8 +14,8 @@ CC        = gcc
 CFLAGS    = -Wall -Wextra -g -Isrc
 BUILD_DIR = build
 # Add future .c files here
-SRC     = src/main.c src/ui/actions.c src/ui/ui.c src/markdown/preview.c src/file/file.c
-HEADERS = src/ui/actions.h src/theme/colors.h src/theme/theme.h src/ui/ui.h src/markdown/preview.h src/file/file.h
+SRC     = src/main.c src/ui/actions.c src/ui/ui.c src/markdown/preview.c src/markdown/format.c src/file/file.c
+HEADERS = src/ui/actions.h src/theme/colors.h src/theme/theme.h src/ui/ui.h src/markdown/preview.h src/markdown/format.h src/file/file.h
 TARGET  = $(BUILD_DIR)/hash
 
 # ---------- IUP ----------
