@@ -2,7 +2,7 @@
 #include <stddef.h>
 
 #include "preview.h"
-#include "theme.h"
+#include "theme/theme.h"
 
 static Ihandle *preview;             // preview panel, set by preview_init()
 

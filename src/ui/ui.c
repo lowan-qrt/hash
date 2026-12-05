@@ -2,8 +2,8 @@
 #include <stddef.h>
 
 #include "actions.h"
-#include "preview.h"
-#include "theme.h"
+#include "markdown/preview.h"
+#include "theme/theme.h"
 #include "ui.h"
 
 /**

@@ -4,8 +4,8 @@
 #include <string.h>
 
 #include "actions.h"
-#include "file.h"
-#include "preview.h"
+#include "file/file.h"
+#include "markdown/preview.h"
 
 static Ihandle *editor;
 static char current_path[4096];      // current opened file
