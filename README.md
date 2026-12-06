@@ -1,6 +1,6 @@
 # Hash
 
-**Version 0.3.0**
+**Version 0.4.0**
 
 A minimal Markdown editor written in C with [IUP](https://github.com/gen2brain/iup-go),
 for macOS and Linux.
