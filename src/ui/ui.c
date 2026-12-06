@@ -2,6 +2,7 @@
 #include <stddef.h>
 
 #include "actions.h"
+#include "i18n/i18n.h"
 #include "markdown/preview.h"
 #include "theme/theme.h"
 #include "ui.h"
@@ -42,6 +43,15 @@ static Ihandle *create_menu_bar(void);
  * @return the toolbar (horizontal box of buttons)
  */
 static Ihandle *create_toolbar(void);
+
+/**
+ * Creates a menu item whose label is translated.
+ *
+ * @param key the key of the label (e.g. "menu.new")
+ * @param shortcut the shortcut shown on the right (e.g. "Ctrl+N"), or NULL if none
+ * @return the menu item
+ */
+static Ihandle *create_menu_item(const char *key, const char *shortcut);
 
 Ihandle *ui_create_main_window(void)
 {
@@ -95,30 +105,30 @@ static Ihandle *create_menu_bar(void)
 {
     // File menu: built from the inside out (items, list, submenu, bar)
     Ihandle *separator = IupMenuSeparator();
-    Ihandle *item_new = IupMenuItem("New\tCtrl+N");
-    Ihandle *item_open = IupMenuItem("Open\tCtrl+O");
-    Ihandle *item_save = IupMenuItem("Save\tCtrl+S");
-    Ihandle *item_save_as = IupMenuItem("Save as...\tCtrl+Shift+S");
-    Ihandle *item_quit = IupMenuItem("Quit");
+    Ihandle *item_new = create_menu_item("menu.new", "Ctrl+N");
+    Ihandle *item_open = create_menu_item("menu.open", "Ctrl+O");
+    Ihandle *item_save = create_menu_item("menu.save", "Ctrl+S");
+    Ihandle *item_save_as = create_menu_item("menu.save_as", "Ctrl+Shift+S");
+    Ihandle *item_quit = create_menu_item("menu.quit", NULL);
     Ihandle *file_list = IupMenu(item_new, item_open, item_save, item_save_as, separator, item_quit, NULL);
-    Ihandle *file_menu = IupSubmenu("File", file_list);
+    Ihandle *file_menu = IupSubmenu(translate("menu.file"), file_list);
 
     // Edit menu: macOS only handles Cut/Copy/Paste shortcuts through a menu
     Ihandle *edit_separator = IupMenuSeparator();
-    Ihandle *item_cut = IupMenuItem("Cut\tCtrl+X");
-    Ihandle *item_copy = IupMenuItem("Copy\tCtrl+C");
-    Ihandle *item_paste = IupMenuItem("Paste\tCtrl+V");
-    Ihandle *item_select_all = IupMenuItem("Select All\tCtrl+A");
+    Ihandle *item_cut = create_menu_item("menu.cut", "Ctrl+X");
+    Ihandle *item_copy = create_menu_item("menu.copy", "Ctrl+C");
+    Ihandle *item_paste = create_menu_item("menu.paste", "Ctrl+V");
+    Ihandle *item_select_all = create_menu_item("menu.select_all", "Ctrl+A");
     Ihandle *edit_list = IupMenu(item_cut, item_copy, item_paste, edit_separator, item_select_all, NULL);
-    Ihandle *edit_menu = IupSubmenu("Edit", edit_list);
+    Ihandle *edit_menu = IupSubmenu(translate("menu.edit"), edit_list);
 
     // Format menu
-    Ihandle *item_bold = IupMenuItem("Bold\tCtrl+B");
-    Ihandle *item_italic = IupMenuItem("Italic\tCtrl+I");
-    Ihandle *item_strike = IupMenuItem("Strikethrough");
-    Ihandle *item_code = IupMenuItem("Code");
+    Ihandle *item_bold = create_menu_item("menu.bold", "Ctrl+B");
+    Ihandle *item_italic = create_menu_item("menu.italic", "Ctrl+I");
+    Ihandle *item_strike = create_menu_item("menu.strike", NULL);
+    Ihandle *item_code = create_menu_item("menu.code", NULL);
     Ihandle *format_list = IupMenu(item_bold, item_italic, item_strike, item_code, NULL);
-    Ihandle *format_menu = IupSubmenu("Format", format_list);
+    Ihandle *format_menu = IupSubmenu(translate("menu.format"), format_list);
 
     Ihandle *menu_bar = IupMenu(file_menu, edit_menu, format_menu, NULL);
     IupSetCallback(item_new, "ACTION", on_new);
@@ -161,4 +171,14 @@ static Ihandle *create_toolbar(void)
     IupSetAttribute(toolbar, "GAP", "5");
 
     return toolbar;
+}
+
+static Ihandle *create_menu_item(const char *key, const char *shortcut)
+{
+    Ihandle *item = IupMenuItem(NULL);
+
+    if (shortcut == NULL) IupSetStrAttribute(item, "TITLE", translate(key));
+    else IupSetStrf(item, "TITLE", "%s\t%s", translate(key), shortcut);
+
+    return item;
 }

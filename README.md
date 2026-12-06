@@ -22,6 +22,8 @@ for macOS and Linux.
   saved version (undoing your changes removes it)
 - Asks before discarding unsaved changes
 - Dark grey theme, with colors defined in `src/theme/theme.h`
+- Interface in English or French, following the system language (`LANG`
+  variable). The `Window` and `Help` menus added by IUP stay in English.
 - Native menus, windows and file dialogs
 
 The live preview and the formatting toolbar have only been tested on macOS.
