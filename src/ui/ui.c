@@ -109,8 +109,10 @@ static Ihandle *create_menu_bar(void)
     Ihandle *item_open = create_menu_item("menu.open", "Ctrl+O");
     Ihandle *item_save = create_menu_item("menu.save", "Ctrl+S");
     Ihandle *item_save_as = create_menu_item("menu.save_as", "Ctrl+Shift+S");
+    Ihandle *item_settings = create_menu_item("menu.settings", "Ctrl+,");
+    Ihandle *quit_separator = IupMenuSeparator();
     Ihandle *item_quit = create_menu_item("menu.quit", NULL);
-    Ihandle *file_list = IupMenu(item_new, item_open, item_save, item_save_as, separator, item_quit, NULL);
+    Ihandle *file_list = IupMenu(item_new, item_open, item_save, item_save_as, separator, item_settings, quit_separator, item_quit, NULL);
     Ihandle *file_menu = IupSubmenu(translate("menu.file"), file_list);
 
     // Edit menu: macOS only handles Cut/Copy/Paste shortcuts through a menu
@@ -135,6 +137,7 @@ static Ihandle *create_menu_bar(void)
     IupSetCallback(item_open, "ACTION", on_open);
     IupSetCallback(item_save, "ACTION", on_save);
     IupSetCallback(item_save_as, "ACTION", on_save_as);
+    IupSetCallback(item_settings, "ACTION", on_settings);
     IupSetCallback(item_quit, "ACTION", on_quit);
     IupSetCallback(item_cut, "ACTION", on_cut);
     IupSetCallback(item_copy, "ACTION", on_copy);

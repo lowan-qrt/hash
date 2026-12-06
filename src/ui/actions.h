@@ -57,6 +57,16 @@ int on_save(Ihandle *item);
 int on_save_as(Ihandle *item);
 
 /**
+ * Shows the settings window. If the user changed the language and chose to
+ * restart, closes the application (unless the user cancels the question about
+ * unsaved changes); main() then starts it again.
+ *
+ * @param item the menu item (unused)
+ * @return IUP_CLOSE to restart, IUP_DEFAULT otherwise
+ */
+int on_settings(Ihandle *item);
+
+/**
  * Closes the application, unless the user cancels.
  *
  * @param item the menu item (unused)

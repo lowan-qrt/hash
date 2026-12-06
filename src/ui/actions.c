@@ -8,6 +8,8 @@
 #include "i18n/i18n.h"
 #include "markdown/format.h"
 #include "markdown/preview.h"
+#include "restart/restart.h"
+#include "settings_dialog.h"
 
 static Ihandle *editor;
 static char current_path[4096];      // current opened file
@@ -266,6 +268,20 @@ int on_close(Ihandle *window)
 
     if (confirm_discard()) return IUP_DEFAULT;
     else return IUP_IGNORE;
+}
+
+int on_settings(Ihandle *item)
+{
+    (void)item;
+
+    const int restart = settings_dialog_show(IupGetDialog(editor));
+    if (restart && confirm_discard())
+    {
+        restart_request();
+        return IUP_CLOSE;
+    }
+
+    return IUP_DEFAULT;
 }
 
 int on_quit(Ihandle *item)
