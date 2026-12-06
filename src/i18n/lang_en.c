@@ -1,0 +1,42 @@
+// English texts of the interface.
+#include <stddef.h>
+
+#include "lang.h"
+
+const Translation lang_en[] = {
+    {"menu.file", "File"},
+    {"menu.new", "New"},
+    {"menu.open", "Open"},
+    {"menu.save", "Save"},
+    {"menu.save_as", "Save as..."},
+    {"menu.settings", "Settings..."},
+    {"menu.quit", "Quit"},
+    {"menu.edit", "Edit"},
+    {"menu.cut", "Cut"},
+    {"menu.copy", "Copy"},
+    {"menu.paste", "Paste"},
+    {"menu.select_all", "Select All"},
+    {"menu.format", "Format"},
+    {"menu.bold", "Bold"},
+    {"menu.italic", "Italic"},
+    {"menu.strike", "Strikethrough"},
+    {"menu.code", "Code"},
+    {"title.untitled", "Untitled"},
+    {"error.title", "Error"},
+    {"error.read_failed", "Could not read the file"},
+    {"error.save_failed", "Could not save the file"},
+    {"error.settings_failed", "Could not save the settings"},
+    {"dialog.unsaved_title", "Unsaved changes"},
+    {"dialog.unsaved_question", "Save your changes?"},
+    {"dialog.save", "Save"},
+    {"dialog.discard", "Don't save"},
+    {"dialog.cancel", "Cancel"},
+    {"dialog.ok", "OK"},
+    {"settings.title", "Settings"},
+    {"settings.language", "Language:"},
+    {"settings.restart_title", "Restart required"},
+    {"settings.restart_question", "Restart now to apply the language?"},
+    {"settings.restart_now", "Restart"},
+    {"settings.later", "Later"},
+    {NULL, NULL},
+};

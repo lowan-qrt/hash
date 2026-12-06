@@ -1,6 +1,6 @@
 # Hash
 
-**Version 0.4.0**
+**Version 0.5.0**
 
 A minimal Markdown editor written in C with [IUP](https://github.com/gen2brain/iup-go),
 for macOS and Linux.
@@ -11,7 +11,7 @@ for macOS and Linux.
 - Live preview next to the editor, updated as you type: titles, bold, italic,
   strikethrough, inline code, code blocks, bulleted, numbered and task lists,
   quotes, links, horizontal rules and tables
-- `File` menu: `New`, `Open`, `Save`, `Save as...`, `Quit`
+- `File` menu: `New`, `Open`, `Save`, `Save as...`, `Settings...`, `Quit`
 - `Edit` menu: `Cut`, `Copy`, `Paste`, `Select All`
 - `Format` menu and toolbar: bold, italic, strikethrough and code, which
   surround the selected text with the matching Markdown symbols
@@ -22,6 +22,12 @@ for macOS and Linux.
   saved version (undoing your changes removes it)
 - Asks before discarding unsaved changes
 - Dark grey theme, with colors defined in `src/theme/theme.h`
+- Interface in English or French, following the system language (`LANG`
+  variable). The `Window` and `Help` menus added by IUP stay in English.
+- Settings window (`File` menu) to choose the language, saved between launches;
+  the application can restart to apply it
+  The choice is stored in `~/Library/Application Support/hash/config` on macOS
+  (delete this file to go back to the language of the system)
 - Native menus, windows and file dialogs
 
 The live preview and the formatting toolbar have only been tested on macOS.

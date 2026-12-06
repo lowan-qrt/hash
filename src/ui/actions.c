@@ -5,8 +5,11 @@
 
 #include "actions.h"
 #include "file/file.h"
+#include "i18n/i18n.h"
 #include "markdown/format.h"
 #include "markdown/preview.h"
+#include "restart/restart.h"
+#include "settings_dialog.h"
 
 static Ihandle *editor;
 static char current_path[4096];      // current opened file
@@ -66,7 +69,7 @@ int on_open(Ihandle *item)
         char *path = IupGetAttribute(file_dialog, "VALUE");
         char *content = file_read(path);
 
-        if (content == NULL) IupMessage("Error", "Could not read the file");
+        if (content == NULL) IupMessage(translate("error.title"), translate("error.read_failed"));
         else
         {
             snprintf(current_path, sizeof(current_path), "%s", path);
@@ -101,7 +104,7 @@ int on_save_as(Ihandle *item)
 
         if (file_write(path, content) == -1)
         {
-            IupMessage("Error", "Could not save the file");
+            IupMessage(translate("error.title"), translate("error.save_failed"));
         } else
         {
             snprintf(current_path, sizeof(current_path), "%s", path);
@@ -128,7 +131,7 @@ int on_save(Ihandle *item)
 
     if (file_write(current_path, content) == -1)
     {
-        IupMessage("Error", "Could not save the file");
+        IupMessage(translate("error.title"), translate("error.save_failed"));
     } else
     {
         is_modified = 0;
@@ -220,8 +223,8 @@ static int confirm_discard(void)
 {
     if (!is_modified) return 1;
 
-    const int choice = IupAlarm("Unsaved changes", "Save your changes?",
-                                "Save", "Don't save", "Cancel");
+    const int choice = IupAlarm(translate("dialog.unsaved_title"), translate("dialog.unsaved_question"),
+                                translate("dialog.save"), translate("dialog.discard"), translate("dialog.cancel"));
 
     if (choice == 1)
     {
@@ -248,7 +251,7 @@ static void update_title(void)
 {
     Ihandle *window = IupGetDialog(editor);
 
-    const char *name = "Untitled";
+    const char *name = translate("title.untitled");
     if (current_path[0] != '\0')
     {
         const char *slash = strrchr(current_path, '/');
@@ -265,6 +268,20 @@ int on_close(Ihandle *window)
 
     if (confirm_discard()) return IUP_DEFAULT;
     else return IUP_IGNORE;
+}
+
+int on_settings(Ihandle *item)
+{
+    (void)item;
+
+    const int restart = settings_dialog_show(IupGetDialog(editor));
+    if (restart && confirm_discard())
+    {
+        restart_request();
+        return IUP_CLOSE;
+    }
+
+    return IUP_DEFAULT;
 }
 
 int on_quit(Ihandle *item)

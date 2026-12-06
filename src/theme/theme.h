@@ -1,5 +1,5 @@
-#ifndef C_PROJECT_THEME_H
-#define C_PROJECT_THEME_H
+#ifndef HASH_THEME_H
+#define HASH_THEME_H
 
 #include "colors.h"
 

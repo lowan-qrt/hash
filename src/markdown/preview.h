@@ -1,5 +1,5 @@
-#ifndef C_PROJECT_PREVIEW_H
-#define C_PROJECT_PREVIEW_H
+#ifndef HASH_PREVIEW_H
+#define HASH_PREVIEW_H
 
 #include <iup.h>
 
