@@ -17,10 +17,11 @@ int main(int argc, char **argv)
 
     if (IupOpen(&argc, &argv) == IUP_ERROR) return EXIT_FAILURE;
 
-    // The saved choice wins; at the first launch, the language of the system
+    // The saved choice wins; at the first launch, or if the saved language is
+    // unknown, the language of the system
     settings_load();
     const char *saved_language = settings_get_language();
-    i18n_init(saved_language != NULL ? saved_language : i18n_system_language());
+    i18n_init(i18n_is_supported(saved_language) ? saved_language : i18n_system_language());
 
     Ihandle *window = ui_create_main_window();
     IupShowXY(window, IUP_CENTER, IUP_CENTER);

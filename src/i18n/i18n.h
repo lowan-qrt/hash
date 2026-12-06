@@ -12,6 +12,14 @@
 void i18n_init(const char *language);
 
 /**
+ * Tells whether a language code is one the application can display.
+ *
+ * @param language the code to check (e.g. read from the settings file), or NULL
+ * @return 1 if it is "en" or "fr", 0 otherwise (including NULL)
+ */
+int i18n_is_supported(const char *language);
+
+/**
  * Returns the language loaded by i18n_init().
  *
  * @return "en" or "fr"

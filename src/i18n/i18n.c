@@ -34,6 +34,13 @@ void i18n_init(const char *language)
     }
 }
 
+int i18n_is_supported(const char *language)
+{
+    if (language == NULL) return 0;
+
+    return strcmp(language, "en") == 0 || strcmp(language, "fr") == 0;
+}
+
 const char *i18n_current_language(void)
 {
     return current_language;
