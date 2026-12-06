@@ -1,5 +1,5 @@
-#ifndef C_PROJECT_FORMAT_H
-#define C_PROJECT_FORMAT_H
+#ifndef HASH_FORMAT_H
+#define HASH_FORMAT_H
 
 #include <iup.h>
 

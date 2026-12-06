@@ -1,5 +1,5 @@
-#ifndef C_PROJECT_ACTIONS_H
-#define C_PROJECT_ACTIONS_H
+#ifndef HASH_ACTIONS_H
+#define HASH_ACTIONS_H
 
 #include <iup.h>
 

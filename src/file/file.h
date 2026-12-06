@@ -1,5 +1,5 @@
-#ifndef C_PROJECT_FILE_H
-#define C_PROJECT_FILE_H
+#ifndef HASH_FILE_H
+#define HASH_FILE_H
 
 /**
  * Reads the whole content of a text file.
