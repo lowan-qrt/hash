@@ -12,6 +12,13 @@
 void i18n_init(const char *language);
 
 /**
+ * Returns the language loaded by i18n_init().
+ *
+ * @return "en" or "fr"
+ */
+const char *i18n_current_language(void);
+
+/**
  * Returns the language of the system, read from the LANG environment variable.
  *
  * Meant as the default for the first launch, before the user has chosen.

@@ -17,10 +17,26 @@
  */
 static void load_translations(const Translation *translations);
 
+// Language loaded by i18n_init()
+static const char *current_language = "en";
+
 void i18n_init(const char *language)
 {
-    if (language != NULL && strcmp(language, "fr") == 0) load_translations(lang_fr);
-    else load_translations(lang_en);
+    if (language != NULL && strcmp(language, "fr") == 0)
+    {
+        current_language = "fr";
+        load_translations(lang_fr);
+    }
+    else
+    {
+        current_language = "en";
+        load_translations(lang_en);
+    }
+}
+
+const char *i18n_current_language(void)
+{
+    return current_language;
 }
 
 const char *i18n_system_language(void)
