@@ -1,5 +1,5 @@
-#ifndef C_PROJECT_COLORS_H
-#define C_PROJECT_COLORS_H
+#ifndef HASH_COLORS_H
+#define HASH_COLORS_H
 
 #define COLORS_WHITE      "255 255 255"
 #define COLORS_OFF_WHITE  "220 220 220"
