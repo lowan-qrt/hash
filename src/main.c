@@ -3,8 +3,8 @@
 #include <stdlib.h>
 #include <iup.h>
 
-#include "actions.h"
-#include "ui.h"
+#include "ui/actions.h"
+#include "ui/ui.h"
 
 int main(int argc, char **argv)
 {

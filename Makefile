@@ -11,11 +11,11 @@
 
 # ---------- Application ----------
 CC        = gcc
-CFLAGS    = -Wall -Wextra -g
+CFLAGS    = -Wall -Wextra -g -Isrc
 BUILD_DIR = build
 # Add future .c files here
-SRC     = src/actions.c src/main.c src/preview.c src/file.c src/ui.c
-HEADERS = src/actions.h src/colors.h src/file.h src/preview.h src/theme.h src/ui.h
+SRC     = src/main.c src/ui/actions.c src/ui/ui.c src/markdown/preview.c src/markdown/format.c src/file/file.c
+HEADERS = src/ui/actions.h src/theme/colors.h src/theme/theme.h src/ui/ui.h src/markdown/preview.h src/markdown/format.h src/file/file.h
 TARGET  = $(BUILD_DIR)/hash
 
 # ---------- IUP ----------
